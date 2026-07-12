@@ -19,6 +19,12 @@ export function Home() {
   const [activeCat, setActiveCat] = useState("recommended");
   const [assistOpen, setAssistOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
+
+  const submitSearch = () => {
+    const q = query.trim();
+    navigate(q ? `/menu?q=${encodeURIComponent(q)}` : "/menu");
+  };
 
   useEffect(() => {
     if (tableId) setTableNumber(tableId);
@@ -101,13 +107,23 @@ export function Home() {
       </div>
 
       <div className="px-4 mt-5">
-        <button
-          onClick={() => navigate("/menu")}
-          className="tap w-full flex items-center gap-2.5 bg-card border border-line rounded-2xl px-4 py-3 text-left shadow-soft"
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            submitSearch();
+          }}
+          className="w-full flex items-center gap-2.5 bg-card border border-line rounded-2xl px-4 py-3 shadow-soft"
         >
-          <Search size={17} className="text-muted" />
-          <span className="text-[13.5px] text-muted">{t("search_placeholder")}</span>
-        </button>
+          <Search size={17} className="text-muted shrink-0" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            type="search"
+            enterKeyHint="search"
+            placeholder={t("search_placeholder")}
+            className="flex-1 min-w-0 text-[13.5px] outline-none bg-transparent placeholder:text-muted"
+          />
+        </form>
       </div>
 
       <section className="mt-6">

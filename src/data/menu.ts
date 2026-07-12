@@ -68,7 +68,7 @@ export const menu: FoodItem[] = [
       { name: "Prakash T.", rating: 5, comment: "Generous chicken pieces and great spice balance.", daysAgo: 6 },
       { name: "Wei L.", rating: 4, comment: "Loved it, could be a touch spicier for me.", daysAgo: 11 },
     ],
-    pairings: ["raita", "mirchi-ka-salan", "mocktail-mojito"],
+    pairings: ["garlic-naan", "mocktail-mojito"],
   },
   {
     id: "veg-biryani",
@@ -90,7 +90,7 @@ export const menu: FoodItem[] = [
     reviews: [
       { name: "Sarah K.", rating: 4, comment: "Fresh vegetables, nice aroma.", daysAgo: 4 },
     ],
-    pairings: ["raita", "gulab-jamun"],
+    pairings: ["garlic-naan", "chocolate-lava-cake"],
   },
   {
     id: "margherita-pizza",
@@ -114,7 +114,7 @@ export const menu: FoodItem[] = [
       { name: "Leo M.", rating: 5, comment: "Crust is perfectly charred, tastes like Naples.", daysAgo: 1 },
       { name: "Divya S.", rating: 5, comment: "Cheese pull is unreal, ordering again.", daysAgo: 8 },
     ],
-    pairings: ["garlic-bread", "soft-drink-cola"],
+    pairings: ["soft-drink-cola", "chocolate-lava-cake"],
   },
   {
     id: "pepperoni-pizza",
@@ -134,7 +134,7 @@ export const menu: FoodItem[] = [
     spiceLevel: 1,
     ingredients: ["Pizza dough", "Pepperoni", "Mozzarella", "Chili oil"],
     reviews: [{ name: "Marco B.", rating: 4, comment: "Generous pepperoni, a bit greasy but delicious.", daysAgo: 5 }],
-    pairings: ["soft-drink-cola", "craft-beer"],
+    pairings: ["soft-drink-cola", "beer-craft"],
   },
   {
     id: "classic-burger",
@@ -158,7 +158,7 @@ export const menu: FoodItem[] = [
       { name: "Jenna P.", rating: 5, comment: "Juiciest burger on the menu, hands down.", daysAgo: 3 },
       { name: "Ravi N.", rating: 4, comment: "Great flavor, fries could be crispier.", daysAgo: 9 },
     ],
-    pairings: ["loaded-fries", "soft-drink-cola"],
+    pairings: ["soft-drink-cola", "beer-craft"],
   },
   {
     id: "veg-momo",

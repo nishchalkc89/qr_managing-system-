@@ -21,6 +21,10 @@ export function OrderTracking() {
   const [stage, setStage] = useState(0);
 
   useEffect(() => {
+    setStage(0);
+  }, [orderId]);
+
+  useEffect(() => {
     if (stage >= stages.length - 1) return;
     const timer = setTimeout(() => setStage((s) => s + 1), 3800);
     return () => clearTimeout(timer);

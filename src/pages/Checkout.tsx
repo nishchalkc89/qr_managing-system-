@@ -5,6 +5,7 @@ import { PageHeader } from "../components/PageHeader";
 import { spawnRipple } from "../lib/ripple";
 import { useApp } from "../context/AppContext";
 import { useCart } from "../context/CartContext";
+import { useOrders } from "../context/OrdersContext";
 import { formatPrice } from "../lib/format";
 
 const paymentMethods = [
@@ -20,7 +21,8 @@ const paymentMethods = [
 export function Checkout() {
   const navigate = useNavigate();
   const { tableNumber, t } = useApp();
-  const { subtotal, totalItems, clear } = useCart();
+  const { lines, subtotal, totalItems, clear } = useCart();
+  const { addOrder } = useOrders();
   const [dining, setDining] = useState<"dine-in" | "takeaway">("dine-in");
   const [payment, setPayment] = useState("esewa");
   const [name, setName] = useState("");
@@ -38,7 +40,11 @@ export function Checkout() {
     if (!canContinue || processing) return;
     setProcessing(true);
     const orderNumber = `TM-${Math.floor(10000 + Math.random() * 89999)}`;
+    const orderDate = new Date();
+    const dateLabel = `${orderDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · ${orderDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })}`;
+    const orderItems = lines.map((l) => ({ foodId: l.foodId, qty: l.qty }));
     setTimeout(() => {
+      addOrder({ id: orderNumber, date: dateLabel, status: "active", items: orderItems, total });
       clear();
       navigate("/payment-success", { state: { orderNumber, total, itemCount: totalItems, dining } });
     }, 1400);

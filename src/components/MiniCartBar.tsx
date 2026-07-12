@@ -24,7 +24,9 @@ export function MiniCartBar() {
           </span>
           <div className="text-left leading-tight">
             <p className="text-[13px] font-medium">{t("view_cart")}</p>
-            <p className="text-[11px] text-white/70">{totalItems} {t("items")} · {formatPrice(subtotal)}</p>
+            <p className="text-[11px] text-white/70">
+              {totalItems} {t(totalItems > 1 ? "item_plural" : "item_singular")} · {formatPrice(subtotal)}
+            </p>
           </div>
         </div>
         <ChevronRight size={18} />

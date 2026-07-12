@@ -22,9 +22,10 @@ const sortKeys: Record<Sort, string> = {
 export function Menu() {
   const [params, setParams] = useSearchParams();
   const initialCat = params.get("cat") ?? "";
+  const initialQuery = params.get("q") ?? "";
   const { viewMode, setViewMode, t } = useApp();
 
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [activeCat, setActiveCat] = useState(initialCat);
   const [sort, setSort] = useState<Sort>("popularity");
   const [vegOnly, setVegOnly] = useState(false);

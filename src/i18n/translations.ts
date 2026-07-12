@@ -15,6 +15,8 @@ export const translations: Record<Lang, Record<string, string>> = {
     free: "Free",
     min: "min",
     off: "OFF",
+    item_singular: "item",
+    item_plural: "items",
     tag_popular: "Popular",
     tag_bestseller: "Best seller",
     tag_chef: "Chef's pick",
@@ -151,6 +153,7 @@ export const translations: Record<Lang, Record<string, string>> = {
 
     // orders
     your_orders: "Your orders",
+    active: "Active",
     completed: "Completed",
     cancelled: "Cancelled",
     track: "Track",
@@ -215,6 +218,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     scan_tagline: "Good food · great taste",
     scan_instruction: "Scan the QR code on your table to view the menu and start your order.",
     scan_simulate: "Simulate scan · Table 12",
+    scan_success: "Table found — welcome in",
     scan_hint: "Already scanned? The QR link opens your table automatically.",
 
     // categories
@@ -260,6 +264,8 @@ export const translations: Record<Lang, Record<string, string>> = {
     free: "निःशुल्क",
     min: "मिनेट",
     off: "छुट",
+    item_singular: "परिकार",
+    item_plural: "परिकार",
     tag_popular: "लोकप्रिय",
     tag_bestseller: "बेस्ट सेलर",
     tag_chef: "सेफको छनोट",
@@ -387,6 +393,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     stage_completed_desc: "अर्डर सम्पन्न भयो, धन्यवाद!",
 
     your_orders: "तपाईंका अर्डरहरू",
+    active: "सक्रिय",
     completed: "सम्पन्न",
     cancelled: "रद्द भयो",
     track: "ट्र्याक",
@@ -447,6 +454,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     scan_tagline: "राम्रो खाना · उत्कृष्ट स्वाद",
     scan_instruction: "मेनु हेर्न र आफ्नो अर्डर सुरु गर्न तपाईंको टेबलमा रहेको QR कोड स्क्यान गर्नुहोस्।",
     scan_simulate: "स्क्यान गर्नुहोस् · टेबल १२",
+    scan_success: "टेबल फेला पर्यो — स्वागत छ",
     scan_hint: "पहिले नै स्क्यान गर्नुभयो? QR लिङ्कले तपाईंको टेबल स्वतः खोल्छ।",
 
     cat_recommended: "सिफारिस",

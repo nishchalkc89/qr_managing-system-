@@ -7,6 +7,7 @@ import { formatPrice } from "../lib/format";
 import { useApp } from "../context/AppContext";
 import { useCart } from "../context/CartContext";
 import { FoodCard } from "../components/FoodCard";
+import { PageHeader } from "../components/PageHeader";
 
 function VegBadge({ veg }: { veg: boolean }) {
   return (
@@ -39,8 +40,14 @@ export function FoodDetails() {
 
   if (!item) {
     return (
-      <div className="p-6 text-center text-muted">
-        {t("dish_not_found")} <button onClick={() => navigate("/menu")} className="text-primary-dark font-medium">{t("browse_menu")}</button>
+      <div>
+        <PageHeader title={t("full_menu")} />
+        <div className="p-6 text-center text-muted">
+          {t("dish_not_found")}{" "}
+          <button onClick={() => navigate("/menu")} className="text-primary-dark font-medium">
+            {t("browse_menu")}
+          </button>
+        </div>
       </div>
     );
   }

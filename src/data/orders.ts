@@ -1,7 +1,7 @@
 export type PastOrder = {
   id: string;
   date: string;
-  status: "completed" | "cancelled";
+  status: "active" | "completed" | "cancelled";
   items: { foodId: string; qty: number }[];
   total: number;
 };

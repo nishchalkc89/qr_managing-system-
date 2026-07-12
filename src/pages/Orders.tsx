@@ -1,13 +1,30 @@
 import { useNavigate } from "react-router-dom";
 import { Clock, RotateCcw, MapPin } from "lucide-react";
-import { pastOrders } from "../data/orders";
+import { type PastOrder } from "../data/orders";
 import { getItem } from "../data/menu";
 import { formatPrice } from "../lib/format";
 import { useApp } from "../context/AppContext";
+import { useCart } from "../context/CartContext";
+import { useOrders } from "../context/OrdersContext";
+
+const statusStyle: Record<PastOrder["status"], string> = {
+  active: "bg-primary/10 text-primary-dark",
+  completed: "bg-success/10 text-success",
+  cancelled: "bg-danger/10 text-danger",
+};
 
 export function Orders() {
   const navigate = useNavigate();
   const { t } = useApp();
+  const { addItem } = useCart();
+  const { orders } = useOrders();
+
+  const reorder = (order: PastOrder) => {
+    order.items.forEach((line) => {
+      if (getItem(line.foodId)) addItem(line.foodId, line.qty, []);
+    });
+    navigate("/cart");
+  };
 
   return (
     <div>
@@ -16,19 +33,16 @@ export function Orders() {
       </div>
 
       <div className="px-4 pt-4 flex flex-col gap-3">
-        {pastOrders.map((order) => {
+        {orders.map((order) => {
           const items = order.items.map((l) => ({ ...l, item: getItem(l.foodId) }));
+          const statusLabel = order.status === "active" ? t("active") : order.status === "completed" ? t("completed") : t("cancelled");
           return (
             <div key={order.id} className="bg-card border border-line/70 rounded-[18px] p-4 shadow-soft">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="font-medium text-[14px] text-ink">{order.id}</span>
-                  <span
-                    className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-full ${
-                      order.status === "completed" ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
-                    }`}
-                  >
-                    {order.status === "completed" ? t("completed") : t("cancelled")}
+                  <span className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-full ${statusStyle[order.status]}`}>
+                    {statusLabel}
                   </span>
                 </div>
                 <span className="text-[11.5px] text-muted flex items-center gap-1">
@@ -57,7 +71,7 @@ export function Orders() {
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-[15px] text-ink">{formatPrice(order.total)}</span>
                 <div className="flex gap-2">
-                  {order.status === "completed" && (
+                  {(order.status === "active" || order.status === "completed") && (
                     <button
                       onClick={() => navigate(`/order/${order.id}/tracking`)}
                       className="tap flex items-center gap-1.5 bg-bg border border-line text-ink text-[12px] font-medium px-3 py-2 rounded-full"
@@ -66,7 +80,7 @@ export function Orders() {
                     </button>
                   )}
                   <button
-                    onClick={() => navigate("/menu")}
+                    onClick={() => reorder(order)}
                     className="tap flex items-center gap-1.5 bg-primary/10 text-primary-dark text-[12px] font-medium px-3 py-2 rounded-full"
                   >
                     <RotateCcw size={13} /> {t("reorder")}

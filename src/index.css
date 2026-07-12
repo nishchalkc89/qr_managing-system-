@@ -166,3 +166,45 @@ html.dark .glass {
 .animate-pull-spin {
   animation: pull-spin 0.7s linear infinite;
 }
+
+@keyframes mist-drift-a {
+  0%, 100% { transform: translate(-8%, -6%) scale(1); }
+  50% { transform: translate(6%, 4%) scale(1.15); }
+}
+@keyframes mist-drift-b {
+  0%, 100% { transform: translate(6%, 4%) scale(1.05); }
+  50% { transform: translate(-8%, -8%) scale(0.95); }
+}
+@keyframes mist-drift-c {
+  0%, 100% { transform: translate(0%, 8%) scale(1); }
+  50% { transform: translate(4%, -6%) scale(1.1); }
+}
+.animate-mist-a { animation: mist-drift-a 9s ease-in-out infinite; }
+.animate-mist-b { animation: mist-drift-b 11s ease-in-out infinite; }
+.animate-mist-c { animation: mist-drift-c 13s ease-in-out infinite; }
+
+@keyframes scan-line {
+  0% { top: 8%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 88%; opacity: 0; }
+}
+.animate-scan-line {
+  animation: scan-line 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes corner-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.animate-corner-pulse {
+  animation: corner-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes logo-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.animate-logo-breathe {
+  animation: logo-breathe 3.2s ease-in-out infinite;
+}

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Star, Clock, Heart, Plus } from "lucide-react";
+import { Star, Clock, Heart, Plus, Minus } from "lucide-react";
 import type { FoodItem } from "../data/menu";
 import { formatPrice } from "../lib/format";
 import { useApp } from "../context/AppContext";
@@ -26,12 +26,61 @@ function VegBadge({ veg }: { veg: boolean }) {
   );
 }
 
+function QtyControl({
+  qty,
+  onInc,
+  onDec,
+  size = "md",
+}: {
+  qty: number;
+  onInc: () => void;
+  onDec: () => void;
+  size?: "sm" | "md" | "lg";
+}) {
+  const dims = {
+    sm: { btn: "w-6 h-6", icon: 11, text: "text-[11px]", pad: "px-1 py-1", gap: "gap-1" },
+    md: { btn: "w-6 h-6", icon: 12, text: "text-[11px]", pad: "px-1 py-1", gap: "gap-1" },
+    lg: { btn: "w-7 h-7", icon: 13, text: "text-[12px]", pad: "px-1 py-1", gap: "gap-1" },
+  }[size];
+
+  return (
+    <div className={`flex items-center ${dims.gap} bg-primary rounded-full shadow-lift ${dims.pad}`}>
+      <button
+        onClick={(e) => {
+          e.preventDefault();
+          onDec();
+        }}
+        aria-label="Decrease quantity"
+        className={`tap ${dims.btn} rounded-full flex items-center justify-center text-white`}
+      >
+        <Minus size={dims.icon} strokeWidth={2.5} />
+      </button>
+      <span className={`w-4 text-center text-white font-semibold ${dims.text}`}>{qty}</span>
+      <button
+        onClick={(e) => {
+          e.preventDefault();
+          onInc();
+        }}
+        aria-label="Increase quantity"
+        className={`tap ${dims.btn} rounded-full flex items-center justify-center text-white`}
+      >
+        <Plus size={dims.icon} strokeWidth={2.5} />
+      </button>
+    </div>
+  );
+}
+
 export function FoodCard({ item, variant = "large" }: { item: FoodItem; variant?: "large" | "grid" | "list" }) {
   const { favourites, toggleFavourite, t } = useApp();
-  const { addItem } = useCart();
+  const { lines, addItem, updateQty } = useCart();
   const isFav = favourites.includes(item.id);
   const discount = item.mrp ? Math.round(((item.mrp - item.price) / item.mrp) * 100) : 0;
   const primaryTag = item.tags[0];
+
+  const cartLine = lines.find((l) => l.foodId === item.id && l.customizations.length === 0);
+  const qty = cartLine?.qty ?? 0;
+  const handleInc = () => (cartLine ? updateQty(cartLine.cartId, cartLine.qty + 1) : addItem(item.id, 1, []));
+  const handleDec = () => cartLine && updateQty(cartLine.cartId, cartLine.qty - 1);
 
   if (variant === "list") {
     return (
@@ -63,12 +112,16 @@ export function FoodCard({ item, variant = "large" }: { item: FoodItem; variant?
           </div>
           <div className="flex items-center justify-between mt-1.5">
             <span className="font-semibold text-[14px] text-ink">{formatPrice(item.price)}</span>
-            <button
-              onClick={() => addItem(item.id, 1, [])}
-              className="tap flex items-center gap-1 bg-primary/10 text-primary-dark font-semibold text-[11px] px-2.5 py-1.5 rounded-full"
-            >
-              <Plus size={12} strokeWidth={2.5} /> {t("add")}
-            </button>
+            {qty > 0 ? (
+              <QtyControl qty={qty} onInc={handleInc} onDec={handleDec} size="sm" />
+            ) : (
+              <button
+                onClick={() => addItem(item.id, 1, [])}
+                className="tap flex items-center gap-1 bg-primary/10 text-primary-dark font-semibold text-[11px] px-2.5 py-1.5 rounded-full"
+              >
+                <Plus size={12} strokeWidth={2.5} /> {t("add")}
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -78,7 +131,7 @@ export function FoodCard({ item, variant = "large" }: { item: FoodItem; variant?
   if (variant === "grid") {
     return (
       <div className="bg-card rounded-[18px] border border-line/70 shadow-soft overflow-hidden flex flex-col">
-        <Link to={`/food/${item.id}`} className="relative aspect-[4/3] block tap">
+        <Link to={`/food/${item.id}`} className="relative aspect-[4/3] block overflow-hidden tap">
           <img src={item.image} alt={item.name} className="w-full h-full object-cover" loading="lazy" />
           <button
             onClick={(e) => {
@@ -119,13 +172,17 @@ export function FoodCard({ item, variant = "large" }: { item: FoodItem; variant?
           <p className="text-[11px] text-muted line-clamp-1 leading-snug">{item.description}</p>
           <div className="flex items-center justify-between mt-1">
             <span className="font-semibold text-[13px] text-ink">{formatPrice(item.price)}</span>
-            <button
-              onClick={() => addItem(item.id, 1, [])}
-              aria-label="Add to cart"
-              className="tap w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center shadow-lift"
-            >
-              <Plus size={15} strokeWidth={2.5} />
-            </button>
+            {qty > 0 ? (
+              <QtyControl qty={qty} onInc={handleInc} onDec={handleDec} size="md" />
+            ) : (
+              <button
+                onClick={() => addItem(item.id, 1, [])}
+                aria-label="Add to cart"
+                className="tap w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center shadow-lift"
+              >
+                <Plus size={15} strokeWidth={2.5} />
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -179,12 +236,16 @@ export function FoodCard({ item, variant = "large" }: { item: FoodItem; variant?
             <span className="font-semibold text-[15px] text-ink">{formatPrice(item.price)}</span>
             {item.mrp && <span className="text-[11.5px] text-muted line-through">{formatPrice(item.mrp)}</span>}
           </div>
-          <button
-            onClick={() => addItem(item.id, 1, [])}
-            className="tap flex items-center gap-1 bg-primary text-white font-semibold text-[12px] px-3.5 py-2 rounded-full shadow-lift"
-          >
-            <Plus size={13} strokeWidth={2.5} /> {t("add")}
-          </button>
+          {qty > 0 ? (
+            <QtyControl qty={qty} onInc={handleInc} onDec={handleDec} size="lg" />
+          ) : (
+            <button
+              onClick={() => addItem(item.id, 1, [])}
+              className="tap flex items-center gap-1 bg-primary text-white font-semibold text-[12px] px-3.5 py-2 rounded-full shadow-lift"
+            >
+              <Plus size={13} strokeWidth={2.5} /> {t("add")}
+            </button>
+          )}
         </div>
       </div>
     </div>
