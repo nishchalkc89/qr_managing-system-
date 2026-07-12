@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-voice: "Fraunces", Georgia, serif;
+
+  --color-primary: #F59E0B;
+  --color-primary-dark: #D97706;
+  --color-secondary: #FFFFFF;
+  --color-bg: #FAFAFA;
+  --color-card: #FFFFFF;
+  --color-ink: #111827;
+  --color-muted: #6B7280;
+  --color-line: #E5E7EB;
+  --color-success: #10B981;
+  --color-danger: #EF4444;
+  --color-onyx: #111827;
+
+  --radius-app: 18px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 2px 8px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.03), 0 12px 28px rgba(17, 24, 39, 0.07);
+  --shadow-lift: 0 10px 30px rgba(245, 158, 11, 0.25);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-secondary: #16171B;
+  --color-bg: #0B0B0D;
+  --color-card: #17181C;
+  --color-ink: #F3F4F6;
+  --color-muted: #9CA3AF;
+  --color-line: #2A2B30;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes page-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-page {
+  animation: page-fade 0.28s ease-out both;
+}
+
+@keyframes slide-up-sheet {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.animate-sheet {
+  animation: slide-up-sheet 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pop-check {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.animate-pop-check {
+  animation: pop-check 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ring-draw {
+  from { stroke-dashoffset: 300; }
+  to { stroke-dashoffset: 0; }
+}
+.animate-ring {
+  animation: ring-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #EEEEEE 0px, #F5F5F5 40px, #EEEEEE 80px);
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+html.dark .glass {
+  background: rgba(20, 20, 22, 0.65);
+}
+
+.tap {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tap:active {
+  transform: scale(0.96);
+}
+
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: ripple-out 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes ripple-out {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes pull-spin {
+  to { transform: rotate(360deg); }
+}
+.animate-pull-spin {
+  animation: pull-spin 0.7s linear infinite;
+}
