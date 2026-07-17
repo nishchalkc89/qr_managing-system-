@@ -4,6 +4,8 @@ export type PastOrder = {
   status: "active" | "completed" | "cancelled";
   items: { foodId: string; qty: number }[];
   total: number;
+  customerName?: string;
+  customerPhone?: string;
 };
 
 export const pastOrders: PastOrder[] = [

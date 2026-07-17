@@ -9,6 +9,27 @@ const readStored = (key: string, fallback: string) => {
   }
 };
 
+const readStoredJSON = <T,>(key: string, fallback: T): T => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const writeStoredJSON = (key: string, value: unknown) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* localStorage unavailable */
+  }
+};
+
+export type Customer = { name: string; phone: string };
+
+type CustomerDirectory = Record<string, string>;
+
 type AppState = {
   tableNumber: string;
   setTableNumber: (t: string) => void;
@@ -28,6 +49,10 @@ type AppState = {
   addresses: string[];
   addAddress: (a: string) => void;
   removeAddress: (a: string) => void;
+  customer: Customer | null;
+  login: (phone: string, name: string) => void;
+  logout: () => void;
+  lookupCustomerName: (phone: string) => string | null;
 };
 
 const AppContext = createContext<AppState | null>(null);
@@ -40,6 +65,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [lang, setLangState] = useState<Lang>(() => (readStored("mist-lang", "en") as Lang));
   const [addresses, setAddresses] = useState<string[]>(["Home · Baneshwor, Kathmandu"]);
+  const [customer, setCustomer] = useState<Customer | null>(() => readStoredJSON<Customer | null>("mist-customer", null));
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -72,6 +98,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const addAddress = (a: string) => setAddresses((prev) => [...prev, a]);
   const removeAddress = (a: string) => setAddresses((prev) => prev.filter((x) => x !== a));
 
+  const lookupCustomerName = (phone: string) => {
+    const directory = readStoredJSON<CustomerDirectory>("mist-customers", {});
+    return directory[phone] ?? null;
+  };
+
+  const login = (phone: string, name: string) => {
+    const next = { phone, name };
+    setCustomer(next);
+    writeStoredJSON("mist-customer", next);
+    const directory = readStoredJSON<CustomerDirectory>("mist-customers", {});
+    writeStoredJSON("mist-customers", { ...directory, [phone]: name });
+  };
+
+  const logout = () => {
+    setCustomer(null);
+    writeStoredJSON("mist-customer", null);
+  };
+
   const value = useMemo(
     () => ({
       tableNumber,
@@ -92,8 +136,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       addresses,
       addAddress,
       removeAddress,
+      customer,
+      login,
+      logout,
+      lookupCustomerName,
     }),
-    [tableNumber, dark, favourites, recentlyViewed, viewMode, lang, addresses]
+    [tableNumber, dark, favourites, recentlyViewed, viewMode, lang, addresses, customer]
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

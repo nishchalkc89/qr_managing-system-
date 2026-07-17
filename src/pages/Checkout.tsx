@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Banknote, CreditCard, Wallet, Landmark, QrCode, Loader2, Utensils, ShoppingBag } from "lucide-react";
+import { Banknote, CreditCard, Wallet, Landmark, QrCode, Loader2, Utensils, ShoppingBag, LogIn } from "lucide-react";
 import { PageHeader } from "../components/PageHeader";
 import { spawnRipple } from "../lib/ripple";
 import { useApp } from "../context/AppContext";
@@ -20,16 +20,23 @@ const paymentMethods = [
 
 export function Checkout() {
   const navigate = useNavigate();
-  const { tableNumber, t } = useApp();
+  const { tableNumber, t, customer } = useApp();
   const { lines, subtotal, totalItems, clear } = useCart();
   const { addOrder } = useOrders();
   const [dining, setDining] = useState<"dine-in" | "takeaway">("dine-in");
   const [payment, setPayment] = useState("esewa");
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [name, setName] = useState(customer?.name ?? "");
+  const [phone, setPhone] = useState(customer?.phone ?? "");
   const [email, setEmail] = useState("");
   const [note, setNote] = useState("");
   const [processing, setProcessing] = useState(false);
+
+  useEffect(() => {
+    if (customer) {
+      setName(customer.name);
+      setPhone(customer.phone);
+    }
+  }, [customer]);
 
   const serviceCharge = Math.round(subtotal * 0.1);
   const gst = Math.round(subtotal * 0.13);
@@ -44,7 +51,15 @@ export function Checkout() {
     const dateLabel = `${orderDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · ${orderDate.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true })}`;
     const orderItems = lines.map((l) => ({ foodId: l.foodId, qty: l.qty }));
     setTimeout(() => {
-      addOrder({ id: orderNumber, date: dateLabel, status: "active", items: orderItems, total });
+      addOrder({
+        id: orderNumber,
+        date: dateLabel,
+        status: "active",
+        items: orderItems,
+        total,
+        customerName: name.trim(),
+        customerPhone: phone.trim(),
+      });
       clear();
       navigate("/payment-success", { state: { orderNumber, total, itemCount: totalItems, dining } });
     }, 1400);
@@ -56,6 +71,11 @@ export function Checkout() {
 
       <div className="px-4 pt-4">
         <h2 className="font-medium text-[14.5px] text-ink mb-2.5">{t("your_details")}</h2>
+        {customer && (
+          <div className="flex items-center gap-2 text-[12px] text-primary-dark bg-primary/8 border border-primary/20 rounded-xl px-3.5 py-2.5 mb-2.5">
+            <LogIn size={14} /> {t("logged_in_as")} {customer.name} · {customer.phone}
+          </div>
+        )}
         <div className="flex flex-col gap-2.5">
           <input
             value={name}

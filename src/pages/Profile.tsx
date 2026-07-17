@@ -2,15 +2,16 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ChevronRight, ListOrdered, Heart, MapPin, Globe, Moon, Sun, HelpCircle,
-  MessageSquare, Info, Shield, LogOut, User,
+  MessageSquare, Info, Shield, LogOut, User, Phone, LogIn,
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { getItems } from "../data/menu";
 import { formatPrice } from "../lib/format";
 import { languageLabels } from "../i18n/translations";
 import { LanguageSheet, AddressesSheet, HelpSheet, SupportSheet, AboutSheet, PrivacySheet } from "../components/ProfileSheets";
+import { LoginSheet } from "../components/LoginSheet";
 
-type SheetKey = "language" | "addresses" | "help" | "support" | "about" | "privacy" | null;
+type SheetKey = "language" | "addresses" | "help" | "support" | "about" | "privacy" | "login" | null;
 
 function Row({
   icon: Icon,
@@ -38,8 +39,8 @@ function Row({
 
 export function Profile() {
   const navigate = useNavigate();
-  const { dark, toggleDark, favourites, tableNumber, lang, t } = useApp();
-  const [loggedOut, setLoggedOut] = useState(false);
+  const { dark, toggleDark, favourites, tableNumber, lang, t, customer, logout } = useApp();
+  const [loggedOutMsg, setLoggedOutMsg] = useState(false);
   const [sheet, setSheet] = useState<SheetKey>(null);
 
   const favouriteItems = getItems(favourites);
@@ -56,9 +57,19 @@ export function Profile() {
             <User size={24} className="text-primary-dark" />
           </span>
           <div className="flex-1 min-w-0">
-            <p className="font-medium text-[15px] text-ink truncate">{t("guest_diner")}</p>
-            <p className="text-[12px] text-muted mt-0.5">{t("table")} {tableNumber} · sapiviteam@gmail.com</p>
+            <p className="font-medium text-[15px] text-ink truncate">{customer ? customer.name : t("guest_diner")}</p>
+            <p className="text-[12px] text-muted mt-0.5">
+              {t("table")} {tableNumber} · {customer ? customer.phone : t("not_logged_in")}
+            </p>
           </div>
+          {!customer && (
+            <button
+              onClick={() => setSheet("login")}
+              className="tap shrink-0 flex items-center gap-1.5 bg-primary/10 text-primary-dark text-[12px] font-medium px-3 py-2 rounded-full"
+            >
+              <Phone size={13} /> {t("login")}
+            </button>
+          )}
         </div>
 
         {favouriteItems.length > 0 && (
@@ -122,10 +133,22 @@ export function Profile() {
         </div>
 
         <div className="mt-4 bg-card border border-line/70 rounded-[18px] px-3 shadow-soft">
-          <Row icon={LogOut} label={t("logout")} danger onClick={() => setLoggedOut(true)} />
+          {customer ? (
+            <Row
+              icon={LogOut}
+              label={t("logout")}
+              danger
+              onClick={() => {
+                logout();
+                setLoggedOutMsg(true);
+              }}
+            />
+          ) : (
+            <Row icon={LogIn} label={t("login_with_phone")} onClick={() => setSheet("login")} />
+          )}
         </div>
 
-        {loggedOut && (
+        {loggedOutMsg && (
           <div className="mt-4 bg-onyx text-white text-[12.5px] font-medium rounded-xl px-3.5 py-3 text-center animate-fade-up">
             {t("logged_out_msg")}
           </div>
@@ -140,6 +163,7 @@ export function Profile() {
       <SupportSheet open={sheet === "support"} onClose={() => setSheet(null)} />
       <AboutSheet open={sheet === "about"} onClose={() => setSheet(null)} />
       <PrivacySheet open={sheet === "privacy"} onClose={() => setSheet(null)} />
+      <LoginSheet open={sheet === "login"} onClose={() => setSheet(null)} />
     </div>
   );
 }
