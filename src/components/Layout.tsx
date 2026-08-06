@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { BottomNav } from "./BottomNav";
 
@@ -6,6 +7,10 @@ const immersive = [/^\/$/, /^\/food\//, /^\/checkout/, /^\/payment-success/, /^\
 export function Layout() {
   const { pathname } = useLocation();
   const hideNav = immersive.some((re) => re.test(pathname));
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="mx-auto max-w-[520px] min-h-dvh bg-bg flex flex-col relative">
