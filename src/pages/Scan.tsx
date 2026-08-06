@@ -2,10 +2,12 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ScanQrCode, Check } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export function Scan() {
   const navigate = useNavigate();
   const { t } = useApp();
+  usePageTitle(t("scan_title"));
   const [scanned, setScanned] = useState(false);
 
   const handleScan = () => {

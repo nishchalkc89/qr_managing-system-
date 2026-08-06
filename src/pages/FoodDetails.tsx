@@ -8,6 +8,7 @@ import { useApp } from "../context/AppContext";
 import { useCart } from "../context/CartContext";
 import { FoodCard } from "../components/FoodCard";
 import { PageHeader } from "../components/PageHeader";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 function VegBadge({ veg }: { veg: boolean }) {
   return (
@@ -23,6 +24,7 @@ export function FoodDetails() {
   const item = getItem(id ?? "");
   const { favourites, toggleFavourite, addRecentlyViewed, t } = useApp();
   const { addItem } = useCart();
+  usePageTitle(item ? item.name : t("dish_not_found"));
 
   const [activeImg, setActiveImg] = useState(0);
   const [qty, setQty] = useState(1);

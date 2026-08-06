@@ -11,10 +11,12 @@ import { AssistanceSheet } from "../components/AssistanceSheet";
 import { SkeletonRow } from "../components/SkeletonRow";
 import { Footer } from "../components/Footer";
 import { usePullToRefresh } from "../hooks/usePullToRefresh";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export function Home() {
   const { tableId } = useParams();
   const { tableNumber, setTableNumber, isOpen, waitTime, t } = useApp();
+  usePageTitle(t("nav_home"));
   const navigate = useNavigate();
   const [activeCat, setActiveCat] = useState("recommended");
   const [assistOpen, setAssistOpen] = useState(false);

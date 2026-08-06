@@ -10,6 +10,7 @@ import { formatPrice } from "../lib/format";
 import { languageLabels } from "../i18n/translations";
 import { LanguageSheet, AddressesSheet, HelpSheet, SupportSheet, AboutSheet, PrivacySheet } from "../components/ProfileSheets";
 import { LoginSheet } from "../components/LoginSheet";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 type SheetKey = "language" | "addresses" | "help" | "support" | "about" | "privacy" | "login" | null;
 
@@ -40,6 +41,7 @@ function Row({
 export function Profile() {
   const navigate = useNavigate();
   const { dark, toggleDark, favourites, tableNumber, lang, t, customer, logout } = useApp();
+  usePageTitle(t("profile_title"));
   const [loggedOutMsg, setLoggedOutMsg] = useState(false);
   const [sheet, setSheet] = useState<SheetKey>(null);
 

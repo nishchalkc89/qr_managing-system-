@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Receipt, ThumbsUp, ChefHat, Flame, PackageCheck, Utensils, PartyPopper, Check } from "lucide-react";
 import { PageHeader } from "../components/PageHeader";
 import { useApp } from "../context/AppContext";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 const stages = [
   { labelKey: "stage_received", descKey: "stage_received_desc", icon: Receipt },
@@ -17,6 +18,7 @@ const stages = [
 export function OrderTracking() {
   const { orderId } = useParams();
   const { tableNumber, t } = useApp();
+  usePageTitle(t("track_order_title"));
   const navigate = useNavigate();
   const [stage, setStage] = useState(0);
 

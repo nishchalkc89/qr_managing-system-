@@ -7,6 +7,7 @@ import { formatPrice } from "../lib/format";
 import { PageHeader } from "../components/PageHeader";
 import { spawnRipple } from "../lib/ripple";
 import { useApp } from "../context/AppContext";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 const coupons: Record<string, { off: number; type: "percent" | "flat"; label: string }> = {
   MIST10: { off: 10, type: "percent", label: "10% off with MIST10" },
@@ -17,6 +18,7 @@ export function Cart() {
   const { lines, updateQty, removeItem, subtotal, lineTotal } = useCart();
   const navigate = useNavigate();
   const { t } = useApp();
+  usePageTitle(t("your_cart"));
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState<string | null>(null);
   const [error, setError] = useState("");

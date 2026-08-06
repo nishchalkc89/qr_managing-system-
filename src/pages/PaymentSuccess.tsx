@@ -2,6 +2,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Check, Clock } from "lucide-react";
 import { formatPrice } from "../lib/format";
 import { useApp } from "../context/AppContext";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 type LocationState = {
   orderNumber?: string;
@@ -13,6 +14,7 @@ export function PaymentSuccess() {
   const navigate = useNavigate();
   const { state } = useLocation();
   const { tableNumber, t } = useApp();
+  usePageTitle(t("order_placed"));
   const { orderNumber = "TM-58213", total = 0, itemCount = 0 } = (state as LocationState) ?? {};
 
   return (

@@ -8,6 +8,7 @@ import { FoodCard } from "../components/FoodCard";
 import { MiniCartBar } from "../components/MiniCartBar";
 import { BottomSheet } from "../components/BottomSheet";
 import { useApp } from "../context/AppContext";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 type Sort = "popularity" | "rating" | "price-low" | "price-high" | "latest";
 
@@ -24,6 +25,7 @@ export function Menu() {
   const initialCat = params.get("cat") ?? "";
   const initialQuery = params.get("q") ?? "";
   const { viewMode, setViewMode, t } = useApp();
+  usePageTitle(t("full_menu"));
 
   const [query, setQuery] = useState(initialQuery);
   const [activeCat, setActiveCat] = useState(initialCat);

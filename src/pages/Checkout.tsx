@@ -7,6 +7,7 @@ import { useApp } from "../context/AppContext";
 import { useCart } from "../context/CartContext";
 import { useOrders } from "../context/OrdersContext";
 import { formatPrice } from "../lib/format";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 const paymentMethods = [
   { key: "cash", label: "Cash", icon: Banknote },
@@ -21,6 +22,7 @@ const paymentMethods = [
 export function Checkout() {
   const navigate = useNavigate();
   const { tableNumber, t, customer } = useApp();
+  usePageTitle(t("checkout_title"));
   const { lines, subtotal, totalItems, clear } = useCart();
   const { addOrder } = useOrders();
   const [dining, setDining] = useState<"dine-in" | "takeaway">("dine-in");

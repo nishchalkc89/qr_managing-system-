@@ -6,6 +6,7 @@ import { formatPrice } from "../lib/format";
 import { useApp } from "../context/AppContext";
 import { useCart } from "../context/CartContext";
 import { useOrders } from "../context/OrdersContext";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 const statusStyle: Record<PastOrder["status"], string> = {
   active: "bg-primary/10 text-primary-dark",
@@ -16,6 +17,7 @@ const statusStyle: Record<PastOrder["status"], string> = {
 export function Orders() {
   const navigate = useNavigate();
   const { t } = useApp();
+  usePageTitle(t("your_orders"));
   const { addItem } = useCart();
   const { orders } = useOrders();
 
