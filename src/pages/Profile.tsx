@@ -74,12 +74,12 @@ export function Profile() {
           )}
         </div>
 
-        {favouriteItems.length > 0 && (
-          <div className="mt-5">
-            <div className="flex items-center justify-between mb-2.5">
-              <h2 className="font-medium text-[14.5px] text-ink">{t("favourite_foods")}</h2>
-              <span className="text-[12px] text-muted">{favouriteItems.length} {t("saved")}</span>
-            </div>
+        <div className="mt-5">
+          <div className="flex items-center justify-between mb-2.5">
+            <h2 className="font-medium text-[14.5px] text-ink">{t("favourite_foods")}</h2>
+            {favouriteItems.length > 0 && <span className="text-[12px] text-muted">{favouriteItems.length} {t("saved")}</span>}
+          </div>
+          {favouriteItems.length > 0 ? (
             <div className="flex gap-3 overflow-x-auto no-scrollbar">
               {favouriteItems.map((item) => (
                 <button
@@ -93,8 +93,18 @@ export function Profile() {
                 </button>
               ))}
             </div>
-          </div>
-        )}
+          ) : (
+            <button
+              onClick={() => navigate("/menu")}
+              className="tap w-full flex items-center gap-3 bg-card border border-dashed border-line rounded-[18px] px-4 py-3.5 text-left"
+            >
+              <span className="w-10 h-10 rounded-full bg-danger/10 flex items-center justify-center shrink-0">
+                <Heart size={16} className="text-danger" />
+              </span>
+              <span className="text-[12.5px] text-muted leading-snug">{t("favourite_foods_empty")}</span>
+            </button>
+          )}
+        </div>
 
         <div className="mt-5 bg-card border border-line/70 rounded-[18px] px-3 shadow-soft divide-y divide-line/60">
           <Row icon={ListOrdered} label={t("order_history")} onClick={() => navigate("/orders")} />
