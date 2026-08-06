@@ -61,7 +61,13 @@ export function Home() {
         </div>
       )}
       <div className="relative h-[340px] overflow-hidden">
-        <img src={heroImage} alt="The Mist signature dishes" className="w-full h-full object-cover" />
+        <img
+          src={heroImage}
+          alt="The Mist signature dishes"
+          className="w-full h-full object-cover"
+          fetchPriority="high"
+          loading="eager"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/25 to-bg" />
 
         <div className="absolute top-0 inset-x-0 flex items-center justify-between px-4 pt-[calc(env(safe-area-inset-top)+16px)]">
