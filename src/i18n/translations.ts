@@ -153,6 +153,8 @@ export const translations: Record<Lang, Record<string, string>> = {
 
     // orders
     your_orders: "Your orders",
+    no_orders_title: "No orders yet",
+    no_orders_desc: "Your placed orders will show up here so you can track and reorder them.",
     active: "Active",
     completed: "Completed",
     cancelled: "Cancelled",
@@ -411,6 +413,8 @@ export const translations: Record<Lang, Record<string, string>> = {
     stage_completed_desc: "अर्डर सम्पन्न भयो, धन्यवाद!",
 
     your_orders: "तपाईंका अर्डरहरू",
+    no_orders_title: "अहिलेसम्म कुनै अर्डर छैन",
+    no_orders_desc: "तपाईंले गरेका अर्डरहरू यहाँ देखिनेछन् ताकि तपाईं ट्र्याक र पुनः अर्डर गर्न सक्नुहुन्छ।",
     active: "सक्रिय",
     completed: "सम्पन्न",
     cancelled: "रद्द भयो",

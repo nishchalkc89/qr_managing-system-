@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Clock, RotateCcw, MapPin } from "lucide-react";
+import { Clock, RotateCcw, MapPin, Receipt } from "lucide-react";
 import { type PastOrder } from "../data/orders";
 import { getItem } from "../data/menu";
 import { formatPrice } from "../lib/format";
@@ -34,6 +34,21 @@ export function Orders() {
         <h1 className="font-medium text-[19px] text-ink">{t("your_orders")}</h1>
       </div>
 
+      {orders.length === 0 ? (
+        <div className="flex flex-col items-center justify-center text-center px-8 py-24">
+          <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+            <Receipt size={30} className="text-primary-dark" />
+          </div>
+          <h2 className="font-medium text-[17px] text-ink">{t("no_orders_title")}</h2>
+          <p className="text-[13px] text-muted mt-1.5 leading-relaxed">{t("no_orders_desc")}</p>
+          <button
+            onClick={() => navigate("/menu")}
+            className="tap mt-6 bg-primary text-white font-semibold text-[14px] rounded-full px-6 py-3 shadow-lift"
+          >
+            {t("browse_menu")}
+          </button>
+        </div>
+      ) : (
       <div className="px-4 pt-4 flex flex-col gap-3">
         {orders.map((order) => {
           const items = order.items.map((l) => ({ ...l, item: getItem(l.foodId) }));
@@ -93,6 +108,7 @@ export function Orders() {
           );
         })}
       </div>
+      )}
       <div className="h-8" />
     </div>
   );
