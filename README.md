@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# The Mist — QR Table Ordering PWA
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A premium, mobile-first Progressive Web App for restaurant table ordering. Scan a table's QR code, browse the menu, order, pay, and track your food — all from the table.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript + Vite
+- Tailwind CSS v4
+- React Router v7
+- lucide-react icons
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open `http://localhost:5173/table/12` to simulate scanning table 12's QR code (or start at `/` for the scan landing screen).
+
+## Features
+
+- Home, Menu (search/filter/sort), Food Details, Cart, Checkout, Payment Success, Order Tracking, Order History, Profile
+- Full English / Nepali localization
+- Light and dark themes (persisted)
+- Nepal-relevant payment methods (eSewa, Khalti, IME Pay, ConnectIPS, FonePay, cash, card)
+- Call-waiter / request-water / request-bill assistance sheet
+- Live order history that reflects orders you actually place
+
+## Scripts
+
+- `npm run dev` — start the dev server
+- `npm run build` — type-check and build for production
+- `npm run preview` — preview the production build locally
