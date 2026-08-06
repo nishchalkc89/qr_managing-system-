@@ -69,6 +69,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0B0B0D" : "#FAFAFA");
     try {
       localStorage.setItem("mist-dark", dark ? "1" : "0");
     } catch {
