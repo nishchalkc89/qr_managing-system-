@@ -20,15 +20,19 @@ function Row({
   onClick,
   right,
   danger,
+  role,
+  ariaChecked,
 }: {
   icon: React.ComponentType<{ size?: number; className?: string }>;
   label: string;
   onClick?: () => void;
   right?: React.ReactNode;
   danger?: boolean;
+  role?: string;
+  ariaChecked?: boolean;
 }) {
   return (
-    <button onClick={onClick} className="tap w-full flex items-center gap-3 py-3.5 px-1">
+    <button onClick={onClick} role={role} aria-checked={ariaChecked} className="tap w-full flex items-center gap-3 py-3.5 px-1">
       <span className={`w-9 h-9 rounded-full flex items-center justify-center ${danger ? "bg-danger/10" : "bg-bg"}`}>
         <Icon size={16} className={danger ? "text-danger" : "text-ink"} />
       </span>
@@ -123,6 +127,8 @@ export function Profile() {
             icon={dark ? Moon : Sun}
             label={t("dark_mode")}
             onClick={toggleDark}
+            role="switch"
+            ariaChecked={dark}
             right={
               <span
                 className={`w-11 h-6 rounded-full relative transition-colors ${dark ? "bg-primary" : "bg-line"}`}
