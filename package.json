@@ -3,6 +3,12 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "description": "The Mist — a premium, mobile-first QR table-ordering PWA.",
+  "keywords": ["restaurant", "qr-ordering", "pwa", "react", "vite"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nishchalkc89/qr_managing-system-.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
